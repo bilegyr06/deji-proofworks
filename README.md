@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="#try-it"><img alt="Run the demo" src="https://img.shields.io/badge/▶_Demo-60_seconds-95f6bc?style=for-the-badge&amp;labelColor=142d33"></a>
+  <a href="#start-with-core"><img alt="Start with Core" src="https://img.shields.io/badge/▶_Start-Core-95f6bc?style=for-the-badge&amp;labelColor=142d33"></a>
   <a href="docs/guide.md"><img alt="Read the guide" src="https://img.shields.io/badge/Read-the_guide-f7bb75?style=for-the-badge&amp;labelColor=142d33"></a>
-  <a href="proofworks.py"><img alt="Python 3.10 or newer" src="https://img.shields.io/badge/Python-3.10%2B-94cef9?style=for-the-badge&amp;labelColor=142d33"></a>
+  <a href="docs/extended.md"><img alt="Extended uses Python 3.10 or newer" src="https://img.shields.io/badge/Extended-Python_3.10%2B-94cef9?style=for-the-badge&amp;labelColor=142d33"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-fff6de?style=for-the-badge&amp;labelColor=142d33"></a>
 </p>
 
@@ -17,9 +17,30 @@ Hey, I’m Deji 👋 I’m a regular software developer trying to get better at 
 
 I kept coming back to one question. When an agent tells me “checkout works,” can I see what happened when someone tapped **Pay** twice?
 
-That’s why I built Proofworks. It’s a small set of instructions for coding agents and a Python tool that turns test evidence into a review page. Take whatever helps. I hope it saves you a few late nights.
+That’s why I built Proofworks. It gives my coding agent a simple routine. Agree on what should happen, try it, then show me the evidence. Take whatever helps. I hope it saves you a few late nights.
 
-<p align="center"><a href="#try-it">Try it</a> · <a href="#use-it-in-a-project">Install</a> · <a href="examples/contract.json">See a contract</a> · <a href="skills/milestone-engineering/SKILL.md">Read the skill</a> · <a href="docs/guide.md">Connect your tests</a></p>
+## Start with Core
+
+**Already using a coding assistant? You have what you need to start.**
+
+| | [🪶 Core · recommended](docs/getting-started.md) | [🛡️ Extended · optional](docs/extended.md) |
+|---|---|---|
+| Workflow | Five Markdown skills and optional templates | The same skills plus the evidence validator |
+| Setup | Copy files and add one instruction | Python 3.10+ and Git |
+| Handoff | Agent shows outcomes, evidence and gaps | Adds checks for missing results, revisions and file changes |
+
+[Download the repository](https://github.com/bilegyr06/deji-proofworks/archive/refs/heads/main.zip) or clone it.
+
+```sh
+git clone https://github.com/bilegyr06/deji-proofworks.git
+cd deji-proofworks
+```
+
+**Core** · Copy [skills](skills/) to `.proofworks/skills/` in your project. Add this line to AGENTS.md or your assistant’s project instructions.
+
+> For feature work and reviews, read .proofworks/skills/proofworks/SKILL.md and follow its linked playbooks as needed.
+
+Now ask your agent to fix a bug and show you the failing and passing behavior. [See a first request](docs/getting-started.md) · [Browse the templates](templates/) · [Use Extended instead](docs/extended.md)
 
 ## 🧾 What you get back
 
@@ -46,13 +67,11 @@ The second row stays visible with **HOLD** and the reason “No result”. A ski
 
 </details>
 
-## Try it
+## Try the Extended demo
 
-You’ll need Git and Python 3.10+. Everything runs locally using the standard library.
+From the Git clone, run the local SQLite demo with Python 3.10+. No third-party packages needed.
 
 ```sh
-git clone https://github.com/bilegyr06/deji-proofworks.git
-cd deji-proofworks
 python examples/demo.py
 ```
 
@@ -63,16 +82,20 @@ Open `proof-run/pass/review.md` alongside the JSON evidence. Then try each exper
 | Remove duplicate protection | `python examples/demo.py fail` | 🔴 FAIL |
 | Omit a required check | `python examples/demo.py hold` | 🟡 HOLD |
 
-## Use it in a project
+## Install Extended
 
-From this checkout, point Proofworks at an existing project directory.
+Use this **instead of the Core copy step** for a new installation. Follow the [upgrade guide](docs/extended.md#switching-setups) if you already use Proofworks.
 
 ```sh
-python proofworks.py init ../my-app
-python proofworks.py verify ../my-app
+python tools/proofworks.py init ../my-app
+python tools/proofworks.py verify ../my-app
 ```
 
-Copy the line printed by `init` into your project’s agent instructions. The installer creates one self-contained `.proofworks/` folder. It refuses to overwrite an existing installation. Your project can use any language.
+Add the instruction printed by init. If required verification breaks, the workflow calls for HOLD. The [original v0.3.0 toolkit](https://github.com/bilegyr06/deji-proofworks/tree/v0.3.0) remains available.
+
+## How the skills work together
+
+[Start](skills/proofworks/SKILL.md) → [Implement](skills/implement/SKILL.md) → [Verify](skills/verify/SKILL.md) → [Review](skills/review/SKILL.md) → [Reflect when useful](skills/reflect/SKILL.md)
 
 **Try this prompt with your coding agent**
 
@@ -80,13 +103,13 @@ Copy the line printed by `init` into your project’s agent instructions. The in
 
 | Responsibility | What it does |
 |---|---|
-| 🧭 [Lead](skills/milestone-engineering/SKILL.md) | Turns the request into observable promises and coordinates repairs. |
+| 🧭 [Lead](skills/proofworks/SKILL.md) | Turns the request into observable promises and coordinates repairs. |
 | 🛠️ [Worker](.codex/agents/implementation-worker.toml) | Builds the feature and collects evidence from real checks. |
 | 🔍 [Reviewer](.codex/agents/independent-reviewer.toml) | Challenges the assumptions and looks for regressions independently. |
 | 🙋 You | Decide whether the outcome meets your needs. |
 
 > [!IMPORTANT]
-> Proofworks checks the evidence you supply. It cannot tell if someone fabricated a test result. Keep the approved criteria and the verifier under independent control. Have a qualified reviewer inspect sensitive changes before release.
+> Core relies on your agent following instructions. Extended checks the evidence you supply. It cannot tell if someone fabricated a test result. Keep the approved criteria and the verifier under independent control. Have a qualified reviewer inspect sensitive changes before release.
 
 ## 🌱 Where this started
 
@@ -94,4 +117,4 @@ I took inspiration from [@poteto on X](https://x.com/poteto) and the idea of rev
 
 Found a way to make a broken feature look green? [Open an issue](https://github.com/bilegyr06/deji-proofworks/issues/new) with a small, synthetic example. That’s exactly the kind of bug I want to hear about.
 
-[MIT licensed](LICENSE) · [Run the tests](tests/test_proofworks.py) · [Integration guide](docs/guide.md)
+[MIT licensed](LICENSE) · [Contribute](CONTRIBUTING.md) · [Integration guide](docs/guide.md)
