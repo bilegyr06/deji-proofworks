@@ -22,11 +22,11 @@ This skill grants no permission by itself. Surface conflicts instead of silently
 
 For substantive work in a fresh session:
 
-1. Read the project instructions and adoption manifest.
-2. Read the existing scope, status, and decision documents named by the manifest. Read architecture or playbooks only when relevant.
+1. Read the project instructions and the installed .proofworks/manifest.json.
+2. Read the existing scope, status, and decision documents identified by the project instructions, if present. Read architecture or playbooks only when relevant.
 3. Inspect Git status, current branch, recent history, and relevant implementation/tests.
 4. Identify the accepted baseline, active approved milestone, current working state, and next owner gate.
-5. When the canonical environment checkout is available, run its adoption validator. Treat a version, revision, or artifact mismatch as a blocker to mutating work until reconciled.
+5. When the canonical environment checkout is available, run python proofworks.py verify PROJECT from that checkout. Treat a version, revision, or artifact mismatch as a blocker to mutating work until reconciled.
 
 Use summaries and targeted searches before loading large documents. The repository, not conversation history, is authoritative. If no implementation milestone is approved or the recorded authority is materially ambiguous, remain read-only and ask for direction.
 
@@ -75,6 +75,14 @@ Record only meaningful state changes:
 Before handoff, leave enough repository evidence for a fresh agent to recover without the current conversation.
 
 For an active substantial milestone, keep one concise progress section in the existing project status document: accepted baseline, current branch and meaningful commits, active assignment owners and file/worktree boundaries, completed findings, outstanding checks or corrections, and the next owner gate. Update it at handovers or material state changes, not for every tool call. Answer progress questions from that record plus current Git state. Live subagent sessions are temporary; after an interruption, recover durable state first and reassign unfinished work rather than assuming an old session can resume.
+
+## Evidence for each feature
+
+Before implementation, write down the user outcome, a failure case, and the environment each needs. Use a JSON contract with a feature name and criteria containing id, expect and environment. Keep the approved version separate from worker edits. Flag changes to a requirement, test or evaluator for independent review.
+
+Run the real checks on a clean candidate. Capture a concise observation and redacted artifact for each criterion. A simulated provider proves only the simulated path. Record missing or skipped checks honestly. Use the installed proofworks.py review command with the expected commit from the checkout. Treat its exit status as binding for the evidence package. A failure calls for diagnosis and a focused retry. Stop and report a blocker if attempts repeat without new evidence.
+
+Lead with the verdict and a short demonstration. Include expected versus observed behavior, evidence links, residual risks and recovery steps. Keep raw logs out of the summary. READY FOR REVIEW still requires independent review and the owner's decision. Never claim a matching digest proves that a test ran.
 
 ## Verify and review
 

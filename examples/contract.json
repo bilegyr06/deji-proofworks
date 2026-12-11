@@ -1,0 +1,7 @@
+{
+  "feature": "Retry checkout without a second receipt",
+  "criteria": [
+    {"id": "retry", "expect": "Two attempts with one key leave one receipt", "environment": "SQLite"},
+    {"id": "distinct", "expect": "A different purchase gets its own receipt", "environment": "SQLite"}
+  ]
+}
