@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 336" width="1200" height="336" role="img" aria-labelledby="title">
+<title id="title">Deji’s Proofworks — Show me what shipped.</title>
+<defs>
+ <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.3" fill="#436262"/></pattern>
+ <linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#101720"/><stop offset="1" stop-color="#143738"/></linearGradient>
+</defs>
+<rect width="1200" height="336" rx="28" fill="url(#bg)"/>
+<path d="M740 0H1172Q1200 0 1200 28V308Q1200 336 1172 336H740Z" fill="url(#dots)"/>
+<g font-family="DejaVu Sans Mono,monospace" font-weight="bold" font-size="20" letter-spacing="3" fill="#a1faca">
+<path d="M62 72l12-12 12 12-12 12Z" fill="#f7bb75"/>
+<text x="104" y="79">DEJI’S SOFTWARE FACTORY</text>
+<text x="55" y="191" font-family="DejaVu Sans,sans-serif" font-size="103" letter-spacing="-6" fill="#fff9ed">Proofworks</text>
+<text x="64" y="263" font-family="DejaVu Sans,sans-serif" font-size="32" font-weight="normal" letter-spacing="0" fill="#c2dcd6">Show me what shipped.</text>
+</g>
+<g transform="translate(945 166) rotate(10)">
+<rect x="-76" y="-109" width="186" height="226" rx="14" fill="#72bcb2" stroke="#102128" stroke-width="5"/>
+</g>
+<g transform="translate(925 168) rotate(-9)">
+<path d="M-96-115H96V114L72 100 48 114 24 100 0 114-24 100-48 114-72 100-96 114Z" fill="#fff6de" stroke="#102128" stroke-width="5" stroke-linejoin="round"/>
+<path d="M-67-83H15M-67-59H59M-67-36H-1" stroke="#194541" stroke-width="10"/>
+<path d="M-96-10H96" stroke="#427972" stroke-width="3" stroke-dasharray="6 6"/>
+<path d="M-65 17V76M-55 17V76M-33 17V76M-6 17V76M6 17V76" stroke="#142d33" stroke-width="5"/>
+<path d="M-44 17V76M-19 17V76" stroke="#142d33" stroke-width="10"/>
+</g>
+<circle cx="1010" cy="208" r="65" fill="#95f6bc" stroke="#11242b" stroke-width="6"/>
+<path d="M979 208L1001 230 1041 185" stroke="#12312d" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1103 48l6 20 20 6-20 6-6 20-6-20-20-6 20-6Z" fill="#f7bb75"/>
+</svg>
